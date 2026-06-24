@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeInLeft {
+  animation: fadeInLeft 0.9s ease-out forwards;
+}
+
+.animate-fadeInRight {
+  animation: fadeInRight 0.9s ease-out forwards;
+}
