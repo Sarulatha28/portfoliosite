@@ -458,21 +458,27 @@ const ContactSection = () => {
           </div>
 
           {/* Right: single button */}
-          <div className="flex-shrink-0">
-            <motion.a
-              whileHover={{ scale: 1.05, y: -3 }}
-              whileTap={{ scale: 0.97 }}
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-white text-sm shadow-2xl transition-all"
-              style={{
-                background: `linear-gradient(135deg, ${currentTheme.accent}, #7C3AED)`,
-                boxShadow: `0 8px 32px ${currentTheme.accent}40`,
-              }}
-            >
-              <Mail size={18} />
-              Send Message
-            </motion.a>
-          </div>
+        <div className="flex-shrink-0">
+  <motion.div
+    whileHover={{ scale: 1.05, y: -3 }}
+    whileTap={{ scale: 0.97 }}
+  >
+    <a
+      href={`mailto:${CONTACT_EMAIL}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-white text-sm shadow-2xl transition-all"
+      style={{
+        background: `linear-gradient(135deg, ${currentTheme.accent}, #7C3AED)`,
+        boxShadow: `0 8px 32px ${currentTheme.accent}40`,
+        textDecoration: "none",
+      }}
+    >
+      <Mail size={18} />
+      Send Message
+    </a>
+  </motion.div>
+</div>
         </motion.div>
 
       
@@ -608,65 +614,106 @@ export default function PortfolioStructure() {
       <Navbar />
       <InteractiveParticles currentTheme={currentTheme} />
 
-      {/* HERO */}
-      <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <motion.div animate={{ x: [0, 100, 0], y: [0, -50, 0] }} transition={{ duration: 15, repeat: Infinity }} className="absolute top-20 left-20 w-72 h-72 rounded-full blur-[120px] opacity-20" style={{ background: currentTheme.accent }} />
-          <motion.div animate={{ x: [0, -100, 0], y: [0, 50, 0] }} transition={{ duration: 18, repeat: Infinity }} className="absolute bottom-20 right-20 w-96 h-96 rounded-full blur-[150px] opacity-20" style={{ background: "#8b5cf6" }} />
+  <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
+  <div className="absolute inset-0 overflow-hidden">
+    <motion.div animate={{ x: [0, 100, 0], y: [0, -50, 0] }} transition={{ duration: 15, repeat: Infinity }}
+      className="absolute top-20 left-20 w-72 h-72 rounded-full blur-[120px] opacity-20"
+      style={{ background: currentTheme.accent }} />
+    <motion.div animate={{ x: [0, -100, 0], y: [0, 50, 0] }} transition={{ duration: 18, repeat: Infinity }}
+      className="absolute bottom-20 right-20 w-96 h-96 rounded-full blur-[150px] opacity-20"
+      style={{ background: "#8b5cf6" }} />
+  </div>
+
+  <div className="max-w-7xl mx-auto px-6 relative z-10 w-full pt-20">
+    <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+      {/* LEFT SIDE — unchanged */}
+      <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+        <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
+          className="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-6"
+          style={{ background: `${currentTheme.accent}20`, color: currentTheme.accent }}>
+          👋 Welcome To My Portfolio
+        </motion.span>
+
+        <h1 className="text-5xl md:text-7xl font-black leading-tight">
+          Hi, I'm<br />
+          <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent">
+            V. Sarulatha
+          </span>
+        </h1>
+
+        <motion.h2 animate={{ opacity: [0.6, 1, 0.6] }} transition={{ repeat: Infinity, duration: 3 }}
+          className="text-2xl md:text-4xl font-bold mt-4" style={{ color: currentTheme.text }}>
+          React & React Native Developer
+        </motion.h2>
+
+        <p className="mt-6 text-lg leading-relaxed max-w-xl" style={{ color: currentTheme.secondaryText }}>
+          React & React Native Developer crafting modern web and mobile applications with clean code,
+          responsive design, and exceptional user experiences using React, Node.js, MongoDB, and Tailwind CSS.
+        </p>
+
+        <div className="flex flex-wrap gap-4 mt-10">
+          <motion.button whileHover={{ scale: 1.05, y: -4 }} whileTap={{ scale: 0.95 }}
+            onClick={handleHireMe} className="px-8 py-4 rounded-2xl text-white font-semibold"
+            style={{ background: currentTheme.accent }}>
+            Hire Me
+          </motion.button>
+          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+            onClick={handleSeeProjects} className="px-8 py-4 rounded-2xl border font-semibold"
+            style={{ borderColor: currentTheme.border }}>
+            View Projects
+          </motion.button>
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 w-full pt-20">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-6" style={{ background: `${currentTheme.accent}20`, color: currentTheme.accent }}>
-                👋 Welcome To My Portfolio
-              </motion.span>
-
-              <h1 className="text-5xl md:text-7xl font-black leading-tight">
-                Hi, I'm
-                <br />
-                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent">V. Sarulatha</span>
-              </h1>
-
-              <motion.h2 animate={{ opacity: [0.6, 1, 0.6] }} transition={{ repeat: Infinity, duration: 3 }} className="text-2xl md:text-4xl font-bold mt-4" style={{ color: currentTheme.text }}>
-                React & React Native Developer
-              </motion.h2>
-
-              <p className="mt-6 text-lg leading-relaxed max-w-xl" style={{ color: currentTheme.secondaryText }}>
-                React & React Native Developer crafting modern web and mobile applications with clean code, responsive design, and exceptional user experiences using React, Node.js, MongoDB, and Tailwind CSS.
-              </p>
-
-              <div className="flex flex-wrap gap-4 mt-10">
-                <motion.button whileHover={{ scale: 1.05, y: -4 }} whileTap={{ scale: 0.95 }} onClick={handleHireMe} className="px-8 py-4 rounded-2xl text-white font-semibold" style={{ background: currentTheme.accent }}>
-                  Hire Me
-                </motion.button>
-                <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={handleSeeProjects} className="px-8 py-4 rounded-2xl border font-semibold" style={{ borderColor: currentTheme.border }}>
-                  View Projects
-                </motion.button>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 mt-12 max-w-xs">
-                {[{ number: "6+", text: "Projects" }, { number: "10+", text: "Certificates" }].map((item, i) => (
-                  <motion.div key={i} whileHover={{ y: -8 }} className="p-5 rounded-2xl backdrop-blur-xl border" style={{ borderColor: currentTheme.border }}>
-                    <h3 className="text-3xl font-black" style={{ color: currentTheme.accent }}>{item.number}</h3>
-                    <p className="text-sm mt-1">{item.text}</p>
-                  </motion.div>
-                ))}
-              </div>
+        <div className="grid grid-cols-2 gap-4 mt-12 max-w-xs">
+          {[{ number: "6+", text: "Projects" }, { number: "10+", text: "Certificates" }].map((item, i) => (
+            <motion.div key={i} whileHover={{ y: -8 }} className="p-5 rounded-2xl backdrop-blur-xl border"
+              style={{ borderColor: currentTheme.border }}>
+              <h3 className="text-3xl font-black" style={{ color: currentTheme.accent }}>{item.number}</h3>
+              <p className="text-sm mt-1">{item.text}</p>
             </motion.div>
+          ))}
+        </div>
+      </motion.div>
 
-            <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="relative flex justify-center">
-              <motion.div animate={{ y: [0, -20, 0] }} transition={{ duration: 4, repeat: Infinity }} className="relative">
-                <div className="w-[350px] h-[350px] md:w-[450px] md:h-[450px] rounded-full p-2" style={{ background: `linear-gradient(135deg, ${currentTheme.accent}, #8b5cf6)` }}>
-                  <div className="w-full h-full rounded-full overflow-hidden" style={{ background: "#111827" }}>
-                    <img src={img1} alt="Sarulatha" className="w-full h-full object-cover" />
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
+      {/* RIGHT SIDE — Floating Skills Orbit */}
+      <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1 }} className="relative flex justify-center items-center">
+
+        <div className="relative w-[340px] h-[340px]">
+
+          {/* Center badge */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full flex flex-col items-center justify-center z-10"
+            style={{ background: `linear-gradient(135deg, ${currentTheme.accent}, #8b5cf6)`, boxShadow: `0 0 40px ${currentTheme.accent}80` }}>
+            <span className="text-3xl">💻</span>
+            <span className="text-xs font-bold text-purple-200 mt-1">DEV</span>
           </div>
+
+          {/* Orbit ring 1 */}
+          <OrbitRing size={180} duration={10} skills={[
+            { icon: "⚛️", label: "React", bg: "linear-gradient(135deg,#0ea5e9,#0284c7)", angle: 0 },
+            { icon: "🟢", label: "Node", bg: "linear-gradient(135deg,#22c55e,#16a34a)", angle: 180 },
+          ]} />
+
+          {/* Orbit ring 2 */}
+          <OrbitRing size={270} duration={16} reverse skills={[
+            { icon: "JS", label: "JS", bg: "linear-gradient(135deg,#facc15,#ca8a04)", angle: 0 },
+            { icon: "🍃", label: "Mongo", bg: "linear-gradient(135deg,#4ade80,#166534)", angle: 90 },
+            { icon: "🌊", label: "Tailwind", bg: "linear-gradient(135deg,#06b6d4,#0e7490)", angle: 270 },
+          ]} />
+
+          {/* Orbit ring 3 */}
+          <OrbitRing size={340} duration={22} skills={[
+            { icon: "🔀", label: "Git", bg: "linear-gradient(135deg,#f97316,#c2410c)", angle: 0 },
+            { icon: "🎨", label: "Figma", bg: "linear-gradient(135deg,#ec4899,#9333ea)", angle: 120 },
+            { icon: "📱", label: "R.Native", bg: "linear-gradient(135deg,#818cf8,#4f46e5)", angle: 240 },
+          ]} />
         </div>
-      </section>
+      </motion.div>
+
+    </div>
+  </div>
+</section>
 
       {/* SKILLS */}
       <section id="skills" className="relative py-32 overflow-hidden">
@@ -748,3 +795,37 @@ export default function PortfolioStructure() {
     </div>
   );
 }
+const OrbitRing = ({ size, duration, reverse = false, skills }) => {
+  return (
+    <motion.div
+      className="absolute top-1/2 left-1/2 rounded-full border"
+      style={{
+        width: size, height: size,
+        marginLeft: -size / 2, marginTop: -size / 2,
+        borderColor: "rgba(255,255,255,0.07)",
+      }}
+      animate={{ rotate: reverse ? -360 : 360 }}
+      transition={{ duration, repeat: Infinity, ease: "linear" }}>
+      {skills.map((skill, i) => {
+        const rad = (skill.angle * Math.PI) / 180;
+        const x = (size / 2) * Math.cos(rad - Math.PI / 2);
+        const y = (size / 2) * Math.sin(rad - Math.PI / 2);
+        return (
+          <motion.div key={i}
+            className="absolute w-12 h-12 rounded-xl flex flex-col items-center justify-center"
+            style={{
+              background: skill.bg,
+              top: "50%", left: "50%",
+              marginLeft: x - 24, marginTop: y - 24,
+              boxShadow: "0 4px 16px rgba(0,0,0,0.3)",
+            }}
+            animate={{ rotate: reverse ? 360 : -360 }}
+            transition={{ duration, repeat: Infinity, ease: "linear" }}>
+            <span className="text-lg leading-none">{skill.icon}</span>
+            <span className="text-[8px] font-bold text-white opacity-90 mt-0.5">{skill.label}</span>
+          </motion.div>
+        );
+      })}
+    </motion.div>
+  );
+};
