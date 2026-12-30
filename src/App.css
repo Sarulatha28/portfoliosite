@@ -1,0 +1,12 @@
+.active-glow {
+  box-shadow:
+    0 0 15px rgba(99,102,241,.4),
+    0 0 30px rgba(99,102,241,.2);
+}
+#skills {
+  perspective: 1200px;
+}
+
+#skills .group:hover {
+  transform-style: preserve-3d;
+}
